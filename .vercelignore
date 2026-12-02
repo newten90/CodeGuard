@@ -1,0 +1,17 @@
+.env*
+**/.env*
+.local/
+.venv/
+.vercel/
+**/__pycache__/
+**/node_modules/
+frontend/dist/
+backend/storage/
+backend/tests/
+docs/
+scripts/
+*.pdf
+.pytest_cache/
+.coverage
+*.md
+**/*.tsbuildinfo
