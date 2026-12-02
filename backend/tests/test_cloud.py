@@ -59,5 +59,5 @@ def test_storage_configuration(monkeypatch):
     async def inspect():
         async with cloud_storage.client() as storage:
             assert storage.headers["apikey"] == "sb_secret_test"
-            assert "Authorization" not in storage.headers
+            assert storage.headers["Authorization"] == "Bearer sb_secret_test"
     asyncio.run(inspect())

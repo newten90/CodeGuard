@@ -1,3 +1,4 @@
+import logging
 import os
 from io import BytesIO
 from uuid import UUID, uuid4
@@ -11,12 +12,10 @@ from app.uploads import MAX_ZIP, parse_archive
 
 def client():
     origin = os.environ["SUPABASE_URL"].rstrip("/")
-    key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+    key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not key:
         raise HTTPException(503, "Penyimpanan ZIP besar belum dikonfigurasi")
-    headers = {"apikey": key}
-    if not key.startswith("sb_secret_"):
-        headers["Authorization"] = "Bearer " + key
+    headers = {"apikey": key, "Authorization": "Bearer " + key}
     return httpx.AsyncClient(
         base_url=origin + "/storage/v1/",
         headers=headers,
@@ -32,9 +31,15 @@ async def sign(task_id: int, user_id: int):
     ticket = uuid4()
     path = object_path(task_id, user_id, ticket)
     async with client() as storage:
-        response = await storage.post("object/upload/sign/" + path, json={})
+        response = await storage.post("object/upload/sign/" + path)
         if response.is_error:
-            raise HTTPException(502, "Supabase gagal menyiapkan unggahan")
+            try:
+                code = response.json().get("errorCode", "")
+            except (ValueError, AttributeError):
+                code = ""
+            logging.getLogger(__name__).warning("Storage sign HTTP %s", response.status_code)
+            reason = code if code in {"InvalidJWT", "InvalidApiKey", "AccessDenied", "NoSuchBucket", "InvalidMimeType"} else "ditolak"
+            raise HTTPException(502, f"Supabase Storage HTTP {response.status_code} ({reason})")
         query = urlsplit(response.json()["url"]).query
         url = str(storage.base_url) + "object/upload/sign/" + path + "?" + query
         return {"ticket": ticket, "url": url}
