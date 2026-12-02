@@ -1,0 +1,3 @@
+[[tool.vercel.subscribers]]
+entrypoint = "main"
+topics = ["codeguard-analysis"]

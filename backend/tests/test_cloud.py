@@ -1,6 +1,7 @@
 import asyncio
 from io import BytesIO
-from uuid import uuid4
+import pytest
+from fastapi import HTTPException
 from zipfile import ZipFile
 
 import httpx
@@ -47,3 +48,16 @@ def test_private_upload(monkeypatch):
     assert [method for method, _ in calls] == ["POST", "GET", "DELETE"]
     assert all(path.endswith(suffix) for _, path in calls)
 
+
+def test_storage_configuration(monkeypatch):
+    monkeypatch.setenv("SUPABASE_URL", "https://project.example")
+    monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
+    with pytest.raises(HTTPException) as err:
+        cloud_storage.client()
+    assert err.value.status_code == 503
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_test")
+    async def inspect():
+        async with cloud_storage.client() as storage:
+            assert storage.headers["apikey"] == "sb_secret_test"
+            assert "Authorization" not in storage.headers
+    asyncio.run(inspect())

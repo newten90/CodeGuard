@@ -11,10 +11,15 @@ from app.uploads import MAX_ZIP, parse_archive
 
 def client():
     origin = os.environ["SUPABASE_URL"].rstrip("/")
-    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+    if not key:
+        raise HTTPException(503, "Penyimpanan ZIP besar belum dikonfigurasi")
+    headers = {"apikey": key}
+    if not key.startswith("sb_secret_"):
+        headers["Authorization"] = "Bearer " + key
     return httpx.AsyncClient(
         base_url=origin + "/storage/v1/",
-        headers={"apikey": key, "Authorization": "Bearer " + key},
+        headers=headers,
         timeout=30,
     )
 
