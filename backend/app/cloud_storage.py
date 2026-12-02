@@ -15,6 +15,8 @@ def client():
     key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not key:
         raise HTTPException(503, "Penyimpanan ZIP besar belum dikonfigurasi")
+    if not (key.startswith("sb_secret_") or (key.startswith("eyJ") and key.count(".") == 2)):
+        raise HTTPException(503, "Format key Storage di Vercel tidak sesuai")
     headers = {"apikey": key, "Authorization": "Bearer " + key}
     return httpx.AsyncClient(
         base_url=origin + "/storage/v1/",
@@ -34,11 +36,18 @@ async def sign(task_id: int, user_id: int):
         response = await storage.post("object/upload/sign/" + path)
         if response.is_error:
             try:
-                code = response.json().get("errorCode", "")
+                body = response.json()
+                detail = " ".join(str(body.get(k, "")) for k in ("error", "message", "errorCode", "code")).lower()
             except (ValueError, AttributeError):
-                code = ""
+                detail = ""
             logging.getLogger(__name__).warning("Storage sign HTTP %s", response.status_code)
-            reason = code if code in {"InvalidJWT", "InvalidApiKey", "AccessDenied", "NoSuchBucket", "InvalidMimeType"} else "ditolak"
+            reason = next((label for words, label in [
+                (("jwt", "api key", "apikey", "unauthorized", "signature"), "autentikasi key"),
+                (("mime", "content-type"), "tipe berkas"),
+                (("bucket",), "bucket"),
+                (("permission", "policy", "access denied"), "izin Storage"),
+                (("payload", "body", "json"), "format permintaan"),
+            ] if any(word in detail for word in words)), "ditolak")
             raise HTTPException(502, f"Supabase Storage HTTP {response.status_code} ({reason})")
         query = urlsplit(response.json()["url"]).query
         url = str(storage.base_url) + "object/upload/sign/" + path + "?" + query
