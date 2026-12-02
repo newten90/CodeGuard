@@ -9,6 +9,11 @@
       "root": "backend/",
       "framework": "fastapi",
       "entrypoint": "main:app"
+    },
+    "analysis": {
+      "root": "backend/",
+      "entrypoint": "pyproject.toml",
+      "framework": "fastapi"
     }
   },
   "rewrites": [
