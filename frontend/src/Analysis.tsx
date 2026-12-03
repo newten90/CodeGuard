@@ -214,37 +214,39 @@ function Results({ run }: { run: Run }) {
     current = Math.min(page, last)
   const query = params.size ? "?" + params.toString() : ""
   return (
-    <>
-      <div className="stats">
-        <div>
-          <span>Mahasiswa</span>
-          <strong>{heat.data.students.length}</strong>
+    <div className="analysis-sheet">
+      <aside className="analysis-margin" aria-label="Ringkasan dan filter">
+        <div className="stats">
+          <div>
+            <span>Mahasiswa</span>
+            <strong>{heat.data.students.length}</strong>
+          </div>
+          <div>
+            <span>Pasangan diperiksa</span>
+            <strong>{pairs.data.length.toLocaleString("id-ID")}</strong>
+          </div>
+          <div className="accent-stat">
+            <span>Memenuhi ambang</span>
+            <strong>{filtered.length.toLocaleString("id-ID")}</strong>
+          </div>
         </div>
-        <div>
-          <span>Pasangan diperiksa</span>
-          <strong>{pairs.data.length.toLocaleString("id-ID")}</strong>
-        </div>
-        <div className="accent-stat">
-          <span>Memenuhi ambang</span>
-          <strong>{filtered.length.toLocaleString("id-ID")}</strong>
-        </div>
-      </div>
-      <section className="threshold">
-        <div>
-          <SlidersHorizontal size={19} />
-          <label htmlFor="threshold">Ambang kemiripan</label>
-        </div>
-        <input
-          id="threshold"
-          type="range"
-          min="0"
-          max="100"
-          step="0.01"
-          value={threshold}
-          onChange={(e) => update("ambang", e.target.value)}
-        />
-        <output htmlFor="threshold">{percent(threshold)}</output>
-      </section>
+        <section className="threshold">
+          <div>
+            <SlidersHorizontal size={19} />
+            <label htmlFor="threshold">Ambang kemiripan</label>
+          </div>
+          <input
+            id="threshold"
+            type="range"
+            min="0"
+            max="100"
+            step="0.01"
+            value={threshold}
+            onChange={(e) => update("ambang", e.target.value)}
+          />
+          <output htmlFor="threshold">{percent(threshold)}</output>
+        </section>
+      </aside>
       <section className="panel">
         <div className="section-bar">
           <div className="segments">
@@ -350,7 +352,7 @@ function Results({ run }: { run: Run }) {
           </>
         )}
       </section>
-    </>
+    </div>
   )
 }
 

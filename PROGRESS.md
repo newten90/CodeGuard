@@ -232,3 +232,9 @@ npm.cmd --prefix frontend run build
 Nama produk, favicon dan palet ruang kerja diperbarui di `frontend/index.html`, `frontend/src/brand-mark.svg` dan `frontend/src/{Login,main,ui}.tsx` serta `frontend/src/style.css`. Judul API dan identitas di laporan PDF diselaraskan di `backend/app/{main,reports}.py`.
 
 Build frontend lulus. Suite pytest dengan PostgreSQL dan Redis lokal lulus 51 tes dengan coverage engine 99,29%. Uji Playwright lokal pada 1440 × 900 dan 390 × 844 mencakup login tiga peran, kelas, tugas, template, unggahan ZIP, polling, ambang melalui keyboard, heatmap, diff, PDF/CSV dan akses kembali melalui URL. Screenshot pasangan sebelum/sesudah tersimpan di workspace pengujian lokal. Untuk menjalankan aplikasi gunakan `docker compose up --build -d` dari root dan panduan akses di README.
+
+## Revisi layout ruang kerja — 3 Desember 2026
+
+Login disusun sebagai lembar horizontal, kelas sebagai indeks baris, tugas dan riwayat berbagi kolom utama, dan filter analisis berada di samping hasil pada desktop. Pada ponsel, bidang input dan filter disusun vertikal. Palet kertas, arang dan terakota diterapkan pada login, hasil, diff dan navigasi.
+
+Build Vite/TypeScript dan 51 tes pytest lulus. Playwright menguji tiga peran, kelas, tugas, unggahan template/ZIP, heatmap, diff dan ekspor pada desktop serta ponsel menggunakan database lokal. Galeri perbandingan tersimpan di `.local/ui-test/redesign/revisi.html`.

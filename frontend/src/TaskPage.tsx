@@ -164,7 +164,7 @@ export function TaskPage({ user }: { user: User }) {
           )
         }
       />
-      <div className="two-col">
+      <div className="task-sheet">
         <section className="panel">
           <h2>
             <FileArchive size={19} /> Unggah submission
@@ -210,28 +210,28 @@ export function TaskPage({ user }: { user: User }) {
             </div>
           )}
         </section>
+        <section className="panel">
+          <h2>
+            <History size={19} /> Riwayat analisis
+          </h2>
+          {!runs.data ? (
+            <Wait error={runs.error} retry={runs.refetch} />
+          ) : !runs.data.length ? (
+            <Empty>Belum ada batch yang dianalisis.</Empty>
+          ) : (
+            runs.data.map((r) => (
+              <Link className="list-row" key={r.id} to={"/analisis/" + r.id}>
+                <div>
+                  <b>Analisis #{r.id}</b>
+                  <p>{date(r.created_at)}</p>
+                </div>
+                <Status value={r.status} />
+                <ArrowRight size={17} />
+              </Link>
+            ))
+          )}
+        </section>
       </div>
-      <section className="panel">
-        <h2>
-          <History size={19} /> Riwayat analisis
-        </h2>
-        {!runs.data ? (
-          <Wait error={runs.error} retry={runs.refetch} />
-        ) : !runs.data.length ? (
-          <Empty>Belum ada batch yang dianalisis.</Empty>
-        ) : (
-          runs.data.map((r) => (
-            <Link className="list-row" key={r.id} to={"/analisis/" + r.id}>
-              <div>
-                <b>Analisis #{r.id}</b>
-                <p>{date(r.created_at)}</p>
-              </div>
-              <Status value={r.status} />
-              <ArrowRight size={17} />
-            </Link>
-          ))
-        )}
-      </section>
       {modal === "edit" && (
         <TaskForm
           task={t}

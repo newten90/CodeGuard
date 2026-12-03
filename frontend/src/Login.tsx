@@ -1,7 +1,5 @@
 import { useState } from "react"
 import {
-  GitCompareArrows,
-  Braces,
   Eye,
   EyeOff,
   FileCode2,
@@ -9,7 +7,7 @@ import {
   Mail,
 } from "lucide-react"
 import { api, json, setToken } from "./data"
-import { Brand, Footer, Form, ServiceIndicator } from "./ui"
+import { Brand, Form, ServiceIndicator } from "./ui"
 
 function Example({ second = false }: { second?: boolean }) {
   const lines = second
@@ -53,12 +51,14 @@ export default function Login() {
     <div className="login-page">
       <header className="public-head">
         <Brand />
-        <ServiceIndicator />
+        <p>Sistem deteksi kemiripan kode<br /> tugas mahasiswa</p>
       </header>
       <main className="login-main">
         <section className="login-copy">
-          <h1>Masuk ke ruang kerja</h1>
-          <p>Gunakan akun dari administrator CodeGuardMu.</p>
+          <div className="login-intro">
+            <h1>Masuk ke ruang kerja</h1>
+            <p>Gunakan akun dari administrator CodeGuardMu.</p>
+          </div>
           <Form
             label="Masuk ke ruang kerja"
             submit={async (data) => {
@@ -111,23 +111,17 @@ export default function Login() {
           </Form>
         </section>
         <aside className="login-art" aria-label="Contoh hasil analisis Python">
-          <div className="art-heading">
-            <span>
-              <Braces size={17} /> Contoh analisis Python
-            </span>
+          <div className="example-caption">
+            <h2>Contoh perbandingan</h2>
+            <p>Kedua fungsi menjumlahkan nilai. Perhatikan pola perulangan di baris 3–5.</p>
           </div>
-          <h2>Perbandingan kode<span>.</span></h2>
           <div className="samples">
             <Example />
             <Example second />
           </div>
-          <div className="art-foot">
-            <GitCompareArrows size={20} aria-hidden="true" />
-            <p>Baris yang disorot memiliki pola serupa meski nama variabel berbeda.</p>
-          </div>
         </aside>
       </main>
-      <Footer />
+      <footer><ServiceIndicator /></footer>
     </div>
   )
 }

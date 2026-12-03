@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   FileCode2,
-  Folder,
   Pencil,
   Plus,
   Search,
@@ -202,16 +201,9 @@ export function Courses({ user }: { user: User }) {
         <div className="course-grid">
           {shown.map((c) => (
             <Link className="course-card" to={"/kelas/" + c.id} key={c.id}>
-              <div className="card-head">
-                <span className="tile-icon">
-                  <Folder />
-                </span>
-                <code>{c.code}</code>
-              </div>
+              <code>{c.code}</code>
               <h2>{c.name}</h2>
-              <div className="card-link">
-                Buka kelas <ArrowRight size={16} />
-              </div>
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           ))}
         </div>
