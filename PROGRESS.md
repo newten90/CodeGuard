@@ -229,6 +229,6 @@ npm.cmd --prefix frontend run build
 
 ## Redesign CodeGuardMu — 3 Desember 2026
 
-Nama produk, favicon dan palet ruang kerja diperbarui di `frontend/index.html`, `frontend/public/assets/brand-mark.svg` dan `frontend/src/{Login,main,ui}.tsx` serta `frontend/src/style.css`. Judul API dan identitas di laporan PDF diselaraskan di `backend/app/{main,reports}.py`.
+Nama produk, favicon dan palet ruang kerja diperbarui di `frontend/index.html`, `frontend/src/brand-mark.svg` dan `frontend/src/{Login,main,ui}.tsx` serta `frontend/src/style.css`. Judul API dan identitas di laporan PDF diselaraskan di `backend/app/{main,reports}.py`.
 
 Build frontend lulus. Suite pytest dengan PostgreSQL dan Redis lokal lulus 51 tes dengan coverage engine 99,29%. Uji Playwright lokal pada 1440 × 900 dan 390 × 844 mencakup login tiga peran, kelas, tugas, template, unggahan ZIP, polling, ambang melalui keyboard, heatmap, diff, PDF/CSV dan akses kembali melalui URL. Screenshot pasangan sebelum/sesudah tersimpan di workspace pengujian lokal. Untuk menjalankan aplikasi gunakan `docker compose up --build -d` dari root dan panduan akses di README.
