@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
         await engine.dispose()
 
 
-app = FastAPI(title="CodeGuard", lifespan=lifespan)
+app = FastAPI(title="CodeGuardMu", lifespan=lifespan)
 for router in (accounts.router, courses.router, analysis_api.router):
     app.include_router(router)
 

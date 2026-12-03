@@ -1,11 +1,10 @@
 import { useState } from "react"
 import {
-  ArrowRight,
+  GitCompareArrows,
   Braces,
   Eye,
   EyeOff,
   FileCode2,
-  Fingerprint,
   LockKeyhole,
   Mail,
 } from "lucide-react"
@@ -33,7 +32,7 @@ function Example({ second = false }: { second?: boolean }) {
       <div className="example-file-head">
         <FileCode2 size={15} />
         {second ? "jumlah.py" : "total.py"}
-        <span>Python</span>
+
       </div>
       {lines.map((line, i) => (
         <div key={i} className={"sample-line " + (i >= 2 ? "hit" : "")}>
@@ -58,18 +57,8 @@ export default function Login() {
       </header>
       <main className="login-main">
         <section className="login-copy">
-          <span className="login-symbol">
-            <Fingerprint size={28} />
-          </span>
-          <h1>
-            Masuk ke
-            <br />
-            CodeGuard<span className="violet">.</span>
-          </h1>
-          <p>
-            Gunakan akun yang diberikan administrator untuk mengakses ruang
-            kerja Anda.
-          </p>
+          <h1>Masuk ke ruang kerja</h1>
+          <p>Gunakan akun dari administrator CodeGuardMu.</p>
           <Form
             label="Masuk ke ruang kerja"
             submit={async (data) => {
@@ -124,26 +113,17 @@ export default function Login() {
         <aside className="login-art" aria-label="Contoh hasil analisis Python">
           <div className="art-heading">
             <span>
-              <Braces size={17} /> Contoh perbandingan
-            </span>
-            <span className="window-dots" aria-hidden="true">
-              ● ● ●
+              <Braces size={17} /> Contoh analisis Python
             </span>
           </div>
+          <h2>Perbandingan kode<span>.</span></h2>
           <div className="samples">
             <Example />
             <Example second />
           </div>
           <div className="art-foot">
-            <span className="art-icon">
-              <ArrowRight size={20} />
-            </span>
-            <div>
-              <h2>Nama berbeda, pola serupa.</h2>
-              <p>
-                Sorotan menunjukkan alur kode yang sama pada dua submission.
-              </p>
-            </div>
+            <GitCompareArrows size={20} aria-hidden="true" />
+            <p>Baris yang disorot memiliki pola serupa meski nama variabel berbeda.</p>
           </div>
         </aside>
       </main>

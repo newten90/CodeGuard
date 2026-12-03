@@ -41,7 +41,7 @@ function Workspace() {
     <div className="shell">
       <header className="topbar">
         <div className="top-inner">
-          <Link aria-label="Beranda CodeGuard" to="/">
+          <Link aria-label="Beranda CodeGuardMu" to="/">
             <Brand />
           </Link>
           <Link className="home-link" to="/">

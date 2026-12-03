@@ -57,7 +57,7 @@ def pdf_report(rows, course, title, run, threshold, students, total, average, ma
         output,
         pagesize=A4,
         title="Laporan kemiripan kode",
-        author="CodeGuard",
+        author="CodeGuardMu",
         leftMargin=42,
         rightMargin=42,
         topMargin=54,
@@ -127,7 +127,7 @@ def pdf_report(rows, course, title, run, threshold, students, total, average, ma
 
     def footer(canvas, doc):
         canvas.setFont("Helvetica", 9)
-        canvas.drawString(42, 26, "CodeGuard")
+        canvas.drawString(42, 26, "CodeGuardMu")
         canvas.drawRightString(A4[0] - 42, 26, f"Halaman {doc.page}")
 
     doc.build(contents, onFirstPage=footer, onLaterPages=footer)

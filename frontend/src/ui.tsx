@@ -25,7 +25,7 @@ export function Brand() {
         <Scan size={31} />
         <CodeXml size={18} />
       </span>
-      CodeGuard
+      <span>CodeGuard<b className="brand-mu">Mu</b></span>
     </span>
   )
 }
